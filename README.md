@@ -81,7 +81,8 @@ On a 2015 four-core laptop processor without a graphics card, an 8.5-minute YouT
 - Pictures are samples, so a very quick action can be missed.
 - Names and numbers can be misheard. Speaker numbers are guesses, and people talking at once get mixed up.
 - It does not identify songs, tone of voice or people.
-- Tested on Windows 11 with Python 3.13, local files, YouTube and direct links. macOS, Linux, X, TikTok and Instagram should work but are untested, as are videos over 10 minutes.
+- Tested on Windows 11 with Python 3.13, local files, YouTube, TikTok, Instagram and direct links. macOS, Linux and X should work but are untested, as are videos over 10 minutes.
+- TikTok and Instagram refuse some posts to visitors who are not signed in, and Instagram sometimes hands over a video without its sound. The report says so when that happens. If you have the file, use that instead.
 - It does not get around private, members-only or DRM-protected videos. Download only what you are allowed to.
 
 ## License

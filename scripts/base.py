@@ -148,7 +148,7 @@ def fetch(url, d, height, browser):
     import yt_dlp
     o = {"quiet": True, "no_warnings": True, "noprogress": True, "noplaylist": True, "playlist_items": "1", "logtostderr": True,
          "outtmpl": str(d / f"video{height}.%(ext)s"), "merge_output_format": "mkv", "retries": 5, "fragment_retries": 5, "concurrent_fragment_downloads": 4, "logger": Quiet(),
-         "format": f"bv*[height<={height}]+ba/b[height<={height}]/bv*+ba/b", "js_runtimes": {"node": {}, "deno": {}}}
+         "format": "bv*+ba/b", "format_sort": [f"res:{height}"], "js_runtimes": {"node": {}, "deno": {}}}
     if browser:
         o["cookiesfrombrowser"] = (browser,)
     log("downloading")

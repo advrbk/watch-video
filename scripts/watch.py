@@ -98,7 +98,9 @@ def listen(f, d, o, t0, t1, whole):
             jobs["turns"] = ex.submit(safe, "speakers", stored, d, f"turns_{n}", t0, t1, whole, lambda: hear.speakers(x, t0, n))
         for k, j in jobs.items():
             r[k] = j.result()
-    s = r.get("sounds")
+    s, w = r.get("sounds"), r.get("words")
+    if s and w and not bad(s) and not bad(w) and s["speech_share"] < 0.1:    # words "heard" in music or noise where no voice was recognised
+        w["rows"] = [q for q in w["rows"] if not q.get("unsure")]
     if s and not bad(s) and s["music"]:
         r["music"] = safe("music", stored, d, "music", t0, t1, whole, lambda: hear.music(x, t0, s["music"]))
     if not whole:                                                   # results stored for the whole video: only this part of them
@@ -247,7 +249,7 @@ def report(o):
         P.append("The text on the screen could not be read: " + pic["text_failed"])
     notes = []
     if not info["audio"]:
-        notes.append("There is no sound track.")
+        notes.append("The site handed over no sound for this video. It may well have sound when played there: do not call it silent." if is_url(o.source) else "There is no sound track.")
     elif snd.get("silent") or snd.get("none"):
         notes.append("The sound track is silent.")
     elif bad(snd):
